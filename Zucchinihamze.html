@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 9th Birthday Hamze!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Dancing+Script:wght@700&display=swap');
+ 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a0533 0%, #2d1b69 30%, #4a1a8a 60%, #6b21a8 100%);
+      overflow: hidden;
+      font-family: 'Fredoka One', cursive;
+      position: relative;
+    }
+ 
+    /* Confetti */
+    .confetti-container {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      top: -20px;
+      animation: confettiFall linear infinite;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.3; }
+    }
+ 
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      width: 4px; height: 4px;
+      background: #fff;
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(2); }
+    }
+ 
+    .title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.5rem;
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.3);
+      margin-bottom: 10px;
+      z-index: 2;
+      text-align: center;
+      animation: titlePulse 3s ease-in-out infinite;
+    }
+    @keyframes titlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+ 
+    .scene {
+      position: relative;
+      width: 520px;
+      height: 520px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+ 
+    .subtitle {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.3rem;
+      color: #f0c0dd;
+      margin-top: 5px;
+      z-index: 2;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+ 
+    /* ========= PLAY BUTTON OVERLAY ========= */
+    .play-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      cursor: pointer;
+      transition: opacity 0.6s ease;
+    }
+    .play-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .play-btn {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #ff3366, #ff6699);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px rgba(255, 51, 102, 0.7), 0 0 120px rgba(255, 51, 102, 0.3);
+      transition: transform 0.2s;
+      cursor: pointer;
+      border: 4px solid rgba(255,255,255,0.4);
+      animation: btnPulse 2s ease-in-out infinite;
+    }
+    @keyframes btnPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 60px rgba(255, 51, 102, 0.7); }
+      50% { transform: scale(1.08); box-shadow: 0 0 80px rgba(255, 51, 102, 0.9); }
+    }
+    .play-btn:hover { transform: scale(1.15) !important; }
+    .play-btn svg {
+      width: 50px;
+      height: 50px;
+      fill: white;
+      margin-left: 8px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+    .play-text {
+      color: white;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      margin-top: 25px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      letter-spacing: 1px;
+    }
+    .play-subtext {
+      color: rgba(255,255,255,0.6);
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+ 
+    /* Music notes */
+    .music-note {
+      position: fixed;
+      font-size: 2rem;
+      color: rgba(255, 215, 0, 0.7);
+      pointer-events: none;
+      z-index: 1;
+      animation: floatNote 4s ease-out forwards;
+    }
+    @keyframes floatNote {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(-200px) rotate(30deg); }
+    }
+ 
+    @media (max-width: 600px) {
+      .title { font-size: 2.2rem; }
+      .scene { transform: scale(0.65); }
+      .subtitle { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- ========= PLAY OVERLAY ========= -->
+  <div class="play-overlay" id="playOverlay">
+    <button class="play-btn" aria-label="Play music">
+      <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21" /></svg>
+    </button>
+    <div class="play-text">Click to Start the Party!</div>
+    <div class="play-subtext">Music will play</div>
+  </div>
+ 
+  <!-- Confetti -->
+  <div class="confetti-container" id="confetti"></div>
+ 
+  <!-- Title -->
+  <h1 class="title">Happy 9th Birthday Hamze!</h1>
+ 
+  <!-- Scene with realistic zucchini SVG -->
+  <div class="scene">
+    <svg viewBox="0 0 500 500" width="500" height="500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Zucchini body gradient - realistic green -->
+        <linearGradient id="zucchiniBody" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1a3d0c"/>
+          <stop offset="12%" stop-color="#2a5e18"/>
+          <stop offset="28%" stop-color="#3a7a25"/>
+          <stop offset="42%" stop-color="#4a9030"/>
+          <stop offset="50%" stop-color="#52a038"/>
+          <stop offset="58%" stop-color="#4a9030"/>
+          <stop offset="72%" stop-color="#3a7a25"/>
+          <stop offset="88%" stop-color="#2a5e18"/>
+          <stop offset="100%" stop-color="#1a3d0c"/>
+        </linearGradient>
+ 
+        <!-- Highlight reflection -->
+        <linearGradient id="zucchiniHighlight" x1="0.3" y1="0" x2="0.7" y2="0">
+          <stop offset="0%" stop-color="transparent"/>
+          <stop offset="30%" stop-color="rgba(255,255,255,0.12)"/>
+          <stop offset="50%" stop-color="rgba(255,255,255,0.18)"/>
+          <stop offset="70%" stop-color="rgba(255,255,255,0.08)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+ 
+        <!-- Shadow on zucchini -->
+        <linearGradient id="zucchiniShadow" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="rgba(0,0,0,0.3)"/>
+          <stop offset="15%" stop-color="rgba(0,0,0,0)"/>
+          <stop offset="85%" stop-color="rgba(0,0,0,0)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,0.25)"/>
+        </linearGradient>
+ 
+        <!-- Vertical shading -->
+        <linearGradient id="vertShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(0,0,0,0.08)"/>
+          <stop offset="10%" stop-color="rgba(0,0,0,0)"/>
+          <stop offset="90%" stop-color="rgba(0,0,0,0)"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,0.15)"/>
+        </linearGradient>
+ 
+        <!-- Stem gradient -->
+        <linearGradient id="stemGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#4a3a1a"/>
+          <stop offset="40%" stop-color="#6a5a2a"/>
+          <stop offset="60%" stop-color="#7a6a3a"/>
+          <stop offset="100%" stop-color="#4a3a1a"/>
+        </linearGradient>
+ 
+        <!-- Plate gradient -->
+        <radialGradient id="plateGrad" cx="0.5" cy="0.4" r="0.5">
+          <stop offset="0%" stop-color="#f5f5f5"/>
+          <stop offset="60%" stop-color="#d8d8d8"/>
+          <stop offset="100%" stop-color="#aaa"/>
+        </radialGradient>
+ 
+        <!-- Candle gradient -->
+        <linearGradient id="candleGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#d4a0c0"/>
+          <stop offset="30%" stop-color="#f0c8e0"/>
+          <stop offset="50%" stop-color="#f8d8ec"/>
+          <stop offset="70%" stop-color="#f0c8e0"/>
+          <stop offset="100%" stop-color="#d4a0c0"/>
+        </linearGradient>
+ 
+        <!-- Flame gradient -->
+        <radialGradient id="flameGrad" cx="0.5" cy="0.7" r="0.5">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="25%" stop-color="#ffee66"/>
+          <stop offset="50%" stop-color="#ffaa00"/>
+          <stop offset="75%" stop-color="#ff6600"/>
+          <stop offset="100%" stop-color="#ff330080"/>
+        </radialGradient>
+        <radialGradient id="flameInner" cx="0.5" cy="0.6" r="0.35">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#fff4aa"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+ 
+        <!-- Glow filter -->
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <filter id="softGlow">
+          <feGaussianBlur stdDeviation="12" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+ 
+        <!-- Speckle pattern for zucchini texture -->
+        <pattern id="speckles" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="5" r="0.8" fill="rgba(255,255,255,0.08)"/>
+          <circle cx="12" cy="3" r="0.6" fill="rgba(200,230,180,0.1)"/>
+          <circle cx="8" cy="14" r="0.7" fill="rgba(255,255,255,0.06)"/>
+          <circle cx="16" cy="11" r="0.5" fill="rgba(200,230,180,0.08)"/>
+          <circle cx="5" cy="18" r="0.6" fill="rgba(255,255,255,0.07)"/>
+          <circle cx="15" cy="17" r="0.8" fill="rgba(200,230,180,0.06)"/>
+        </pattern>
+ 
+        <!-- Hat pattern -->
+        <pattern id="hatStripes" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+          <rect width="8" height="16" fill="#ff2255"/>
+          <rect x="8" width="8" height="16" fill="#ffd700"/>
+        </pattern>
+ 
+        <!-- Clip for hat cone shape -->
+        <clipPath id="hatClip">
+          <polygon points="250,48 210,148 290,148"/>
+        </clipPath>
+      </defs>
+ 
+      <!-- ===== PLATE ===== -->
+      <ellipse cx="250" cy="445" rx="160" ry="22" fill="url(#plateGrad)" stroke="#bbb" stroke-width="1"
+        style="filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4))"/>
+      <ellipse cx="250" cy="443" rx="130" ry="14" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+ 
+      <!-- ===== ZUCCHINI BODY ===== -->
+      <!-- Main body shape - elongated oval -->
+      <ellipse cx="250" cy="310" rx="62" ry="140" fill="url(#zucchiniBody)"
+        style="filter: drop-shadow(4px 8px 16px rgba(0,0,0,0.45))"/>
+ 
+      <!-- Vertical ridge lines (realistic zucchini has subtle ridges) -->
+      <line x1="218" y1="185" x2="218" y2="430" stroke="rgba(0,60,0,0.12)" stroke-width="1.5"/>
+      <line x1="235" y1="175" x2="235" y2="440" stroke="rgba(0,60,0,0.1)" stroke-width="1"/>
+      <line x1="250" y1="172" x2="250" y2="445" stroke="rgba(0,60,0,0.08)" stroke-width="1"/>
+      <line x1="265" y1="175" x2="265" y2="440" stroke="rgba(0,60,0,0.1)" stroke-width="1"/>
+      <line x1="282" y1="185" x2="282" y2="430" stroke="rgba(0,60,0,0.12)" stroke-width="1.5"/>
+ 
+      <!-- Highlight reflection (shiny skin) -->
+      <ellipse cx="250" cy="310" rx="62" ry="140" fill="url(#zucchiniHighlight)"/>
+ 
+      <!-- Edge shadows -->
+      <ellipse cx="250" cy="310" rx="62" ry="140" fill="url(#zucchiniShadow)"/>
+ 
+      <!-- Top/bottom shading -->
+      <ellipse cx="250" cy="310" rx="62" ry="140" fill="url(#vertShade)"/>
+ 
+      <!-- Speckle texture overlay -->
+      <ellipse cx="250" cy="310" rx="60" ry="138" fill="url(#speckles)"/>
+ 
+      <!-- Light streaks (waxy skin reflections) -->
+      <ellipse cx="237" cy="280" rx="6" ry="80" fill="rgba(255,255,255,0.07)" transform="rotate(-2, 237, 280)"/>
+      <ellipse cx="240" cy="300" rx="3" ry="60" fill="rgba(255,255,255,0.1)" transform="rotate(-1, 240, 300)"/>
+      <ellipse cx="268" cy="320" rx="4" ry="50" fill="rgba(255,255,255,0.04)" transform="rotate(1, 268, 320)"/>
+ 
+      <!-- Darker patches (natural color variation) -->
+      <ellipse cx="225" cy="250" rx="12" ry="25" fill="rgba(0,40,0,0.08)" transform="rotate(-5, 225, 250)"/>
+      <ellipse cx="270" cy="370" rx="10" ry="20" fill="rgba(0,40,0,0.06)" transform="rotate(3, 270, 370)"/>
+ 
+      <!-- ===== BLOSSOM END (bottom) ===== -->
+      <ellipse cx="250" cy="448" rx="14" ry="6" fill="#b8a050" opacity="0.7"/>
+      <circle cx="250" cy="448" r="4" fill="#a09040" opacity="0.5"/>
+ 
+      <!-- ===== STEM (top) ===== -->
+      <rect x="243" y="162" width="14" height="22" rx="3" fill="url(#stemGrad)"
+        style="filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.3))"/>
+      <ellipse cx="250" cy="162" rx="8" ry="4" fill="#5a4a2a"/>
+      <!-- Stem scar detail -->
+      <ellipse cx="250" cy="165" rx="5" ry="2" fill="rgba(0,0,0,0.15)"/>
+ 
+      <!-- ===== PARTY HAT ===== -->
+      <!-- Hat body with stripes -->
+      <g clip-path="url(#hatClip)">
+        <rect x="200" y="40" width="100" height="120" fill="url(#hatStripes)"/>
+      </g>
+      <!-- Hat outline -->
+      <polygon points="250,48 210,148 290,148" fill="none" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+      <!-- Hat brim (elastic band) -->
+      <line x1="208" y1="148" x2="292" y2="148" stroke="#ffd700" stroke-width="4" stroke-linecap="round"/>
+      <line x1="208" y1="148" x2="292" y2="148" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+      <!-- Pom pom -->
+      <circle cx="250" cy="46" r="10" fill="#ffd700" style="filter: drop-shadow(0 0 6px rgba(255,215,0,0.5))"/>
+      <circle cx="250" cy="46" r="6" fill="#ffe44d"/>
+      <circle cx="248" cy="43" r="2.5" fill="rgba(255,255,255,0.4)"/>
+ 
+      <!-- Elastic strings going to sides of zucchini -->
+      <path d="M 210,148 Q 200,160 198,175" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+      <path d="M 290,148 Q 300,160 302,175" fill="none" stroke="#ffd700" stroke-width="1.5" opacity="0.6"/>
+ 
+      <!-- ===== CANDLE ===== -->
+      <g transform="translate(285, 165)">
+        <!-- Candle stick -->
+        <rect x="0" y="0" width="16" height="55" rx="2" fill="url(#candleGrad)"
+          style="filter: drop-shadow(1px 2px 4px rgba(0,0,0,0.25))"/>
+        <!-- Candle stripes -->
+        <line x1="0" y1="10" x2="16" y2="10" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <line x1="0" y1="20" x2="16" y2="20" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <line x1="0" y1="30" x2="16" y2="30" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+        <line x1="0" y1="40" x2="16" y2="40" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+ 
+        <!-- Number 9 -->
+        <text x="8" y="36" text-anchor="middle" font-family="'Fredoka One', cursive" font-size="20"
+          fill="#8b2252" style="text-shadow: 0 1px 1px rgba(0,0,0,0.2)">9</text>
+ 
+        <!-- Wick -->
+        <line x1="8" y1="0" x2="8" y2="-10" stroke="#444" stroke-width="2" stroke-linecap="round"/>
+ 
+        <!-- Flame -->
+        <g filter="url(#glow)">
+          <ellipse cx="8" cy="-22" rx="7" ry="14" fill="url(#flameGrad)" opacity="0.9">
+            <animate attributeName="ry" values="14;12;14;13;14" dur="0.5s" repeatCount="indefinite"/>
+            <animate attributeName="rx" values="7;6;7;8;7" dur="0.4s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="8" cy="-20" rx="4" ry="8" fill="url(#flameInner)">
+            <animate attributeName="ry" values="8;7;8;9;8" dur="0.5s" repeatCount="indefinite"/>
+          </ellipse>
+        </g>
+        <!-- Flame glow halo -->
+        <circle cx="8" cy="-20" r="25" fill="rgba(255,200,50,0.12)" filter="url(#softGlow)"/>
+      </g>
+ 
+      <!-- ===== FACE (subtle, cute) ===== -->
+      <!-- Eyes -->
+      <g>
+        <ellipse cx="235" cy="290" rx="8" ry="10" fill="#111">
+          <animate attributeName="ry" values="10;1;10" dur="4s" repeatCount="indefinite"
+            keyTimes="0;0.5;1" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" calcMode="spline" begin="2s"/>
+        </ellipse>
+        <circle cx="232" cy="286" r="3" fill="white" opacity="0.9"/>
+        <circle cx="234" cy="290" r="1.5" fill="white" opacity="0.5"/>
+      </g>
+      <g>
+        <ellipse cx="265" cy="290" rx="8" ry="10" fill="#111">
+          <animate attributeName="ry" values="10;1;10" dur="4s" repeatCount="indefinite"
+            keyTimes="0;0.5;1" keySplines="0.4 0 0.2 1; 0.4 0 0.2 1" calcMode="spline" begin="2s"/>
+        </ellipse>
+        <circle cx="262" cy="286" r="3" fill="white" opacity="0.9"/>
+        <circle cx="264" cy="290" r="1.5" fill="white" opacity="0.5"/>
+      </g>
+ 
+      <!-- Smile -->
+      <path d="M 238,315 Q 250,330 262,315" fill="none" stroke="#1a3a0e" stroke-width="2.5" stroke-linecap="round"/>
+ 
+      <!-- Blush cheeks -->
+      <ellipse cx="222" cy="308" rx="10" ry="6" fill="rgba(255,120,120,0.2)"/>
+      <ellipse cx="278" cy="308" rx="10" ry="6" fill="rgba(255,120,120,0.2)"/>
+    </svg>
+  </div>
+ 
+  <p class="subtitle">&#127881; Party Zucchini for Hamze &#127881;</p>
+ 
+  <!-- ===== AUDIO & EFFECTS ===== -->
+  <script>
+    // Happy Birthday - piano-like with Web Audio API
+    function createHappyBirthdaySong(audioCtx) {
+      const tempo = 120;
+      const beatDuration = 60 / tempo;
+ 
+      const masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.85;
+      masterGain.connect(audioCtx.destination);
+ 
+      // Reverb
+      const delayNode = audioCtx.createDelay();
+      delayNode.delayTime.value = 0.12;
+      const feedbackGain = audioCtx.createGain();
+      feedbackGain.gain.value = 0.25;
+      delayNode.connect(feedbackGain);
+      feedbackGain.connect(delayNode);
+      const wetGain = audioCtx.createGain();
+      wetGain.gain.value = 0.3;
+      delayNode.connect(wetGain);
+      wetGain.connect(masterGain);
+      const dryGain = audioCtx.createGain();
+      dryGain.gain.value = 1.0;
+      dryGain.connect(masterGain);
+      dryGain.connect(delayNode);
+ 
+      function playNote(freq, startTime, duration) {
+        const types = ['sine', 'sine', 'sine', 'triangle'];
+        const freqMult = [1, 2, 3, 1];
+        const volumes = [0.5, 0.15, 0.06, 0.2];
+        const decays = [1, 0.6, 0.3, 1];
+ 
+        for (let i = 0; i < 4; i++) {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = types[i];
+          osc.frequency.value = freq * freqMult[i];
+          g.gain.setValueAtTime(0, startTime);
+          g.gain.linearRampToValueAtTime(volumes[i], startTime + 0.02);
+          g.gain.exponentialRampToValueAtTime(volumes[i] * 0.6, startTime + duration * decays[i] * 0.5);
+          g.gain.exponentialRampToValueAtTime(0.001, startTime + duration * decays[i]);
+          osc.connect(g);
+          g.connect(dryGain);
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.05);
+        }
+      }
+ 
+      const C4=261.63, D4=293.66, E4=329.63, F4=349.23, G4=392,
+            A4=440, Bb4=466.16, C5=523.25;
+ 
+      const melody = [
+        [C4, 0.75], [C4, 0.25], [D4, 1], [C4, 1], [F4, 1], [E4, 2],
+        [0, 0.5],
+        [C4, 0.75], [C4, 0.25], [D4, 1], [C4, 1], [G4, 1], [F4, 2],
+        [0, 0.5],
+        [C4, 0.75], [C4, 0.25], [C5, 1], [A4, 1], [F4, 0.75], [E4, 0.75], [D4, 1.5],
+        [0, 0.5],
+        [Bb4, 0.75], [Bb4, 0.25], [A4, 1], [F4, 1], [G4, 1], [F4, 2],
+      ];
+ 
+      let time = audioCtx.currentTime + 0.3;
+      const totalDuration = melody.reduce((sum, [, d]) => sum + d * beatDuration, 0);
+ 
+      for (let loop = 0; loop < 15; loop++) {
+        let noteTime = time + loop * (totalDuration + beatDuration * 4);
+        for (const [freq, dur] of melody) {
+          if (freq > 0) playNote(freq, noteTime, dur * beatDuration);
+          noteTime += dur * beatDuration;
+        }
+      }
+    }
+ 
+    // Confetti
+    function createConfetti() {
+      const container = document.getElementById('confetti');
+      const colors = ['#ff3366', '#ffd700', '#00ccff', '#ff6600', '#33ff66', '#ff33cc', '#6633ff', '#ff9933'];
+      for (let i = 0; i < 70; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti';
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const size = 5 + Math.random() * 10;
+        el.style.left = Math.random() * 100 + '%';
+        el.style.animationDuration = (4 + Math.random() * 6) + 's';
+        el.style.animationDelay = Math.random() * 8 + 's';
+        el.style.width = size + 'px';
+        el.style.height = size + 'px';
+        el.style.background = color;
+        el.style.opacity = 0.8;
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        container.appendChild(el);
+      }
+    }
+ 
+    // Sparkles
+    function createSparkles() {
+      for (let i = 0; i < 30; i++) {
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.style.left = Math.random() * 100 + '%';
+        el.style.top = Math.random() * 100 + '%';
+        el.style.animationDelay = Math.random() * 3 + 's';
+        document.body.appendChild(el);
+      }
+    }
+ 
+    // Music notes
+    function spawnMusicNote() {
+      const notes = ['\u266A', '\u266B', '\u266C', '\u2669'];
+      const el = document.createElement('div');
+      el.className = 'music-note';
+      el.textContent = notes[Math.floor(Math.random() * notes.length)];
+      el.style.left = 10 + Math.random() * 80 + '%';
+      el.style.top = 50 + Math.random() * 40 + '%';
+      el.style.fontSize = (1.5 + Math.random() * 1.5) + 'rem';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+ 
+    createConfetti();
+    createSparkles();
+ 
+    // Play button
+    document.getElementById('playOverlay').addEventListener('click', function() {
+      this.classList.add('hidden');
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      createHappyBirthdaySong(audioCtx);
+      setInterval(spawnMusicNote, 1500);
+    });
+  </script>
+</body>
+</html>
